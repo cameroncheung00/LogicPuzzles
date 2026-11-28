@@ -1,0 +1,166 @@
+{
+    "title": "Number Puzzle I",
+    "description": "Can you name the numbers that go in each box in this logic puzzle?",
+    "instructions": [
+        "Each cell contains a number 1, 2, 3, 4, 5, 6, 7, 8, or 9.",
+        "'Adjacent' includes diagonally adjacent cells.", 
+        "There cannot be two of the same number in a row or column.",
+        "Using logic, determine the number located in each box. This is possible without guessing." 
+    ],
+    "answerOptions": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "rows": 5,
+    "columns": 5,
+    "cells": [
+        {
+            "label": "A1",
+            "answer": "1",
+            "clue": "Only odd numbers are in corners. There are no 9's in a corner. The corners rise starting at this box as you move clockwise.",
+            "revealedInitially": true
+        },
+        {
+            "label": "B1",
+            "answer": "2",
+            "clue": "The center number is equal to E3 divided by A4.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C1",
+            "answer": "5",
+            "clue": "There are four 1's in this puzzle.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D1",
+            "answer": "6",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "E1",
+            "answer": "3",
+            "clue": "A1 is adjacent to numbers that add up to 10. B2 is not greater than 4.",
+            "revealedInitially": false
+        },
+        {
+            "label": "A2",
+            "answer": "5",
+            "clue": "Only one column contains no numbers greater than 5.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B2",
+            "answer": "3",
+            "clue": "C5 is a 4 or a 6. D4 is greater than 7.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C2",
+            "answer": "2",
+            "clue": "Only one row contains no numbers greater than 5.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D2",
+            "answer": "4",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "E2",
+            "answer": "1",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "A3",
+            "answer": "8",
+            "clue": "There is a 6 in either the second or fourth column.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B3",
+            "answer": "5",
+            "clue": "Every row that contains an 8 also contains a 7.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C3",
+            "answer": "3",
+            "clue": "There is an 8 located in 3 of the 5 rows.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D3",
+            "answer": "7",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "E3",
+            "answer": "9",
+            "clue": "I am not adjacent to more tha one of any number.",
+            "revealedInitially": false
+        },
+        {
+            "label": "A4",
+            "answer": "3",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "B4",
+            "answer": "7",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "C4",
+            "answer": "1",
+            "clue": "The rightmost column adds up to 24.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D4",
+            "answer": "8",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "E4",
+            "answer": "6",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "A5",
+            "answer": "7",
+            "clue": "B3 is the same as C1. The numbers in column B get larger as you move down in the column.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B5",
+            "answer": "8",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "C5",
+            "answer": "4",
+            "clue": "C4 and A4 add up to 4.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D5",
+            "answer": "1",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "E5",
+            "answer": "5",
+            "clue": "There is only one 9 in the puzzle. E3 is one number larger than B5.",
+            "revealedInitially": false
+        }
+    ],
+    "source": "https://www.sporcle.com/games/NYYanks/number-logic-puzzle"
+}

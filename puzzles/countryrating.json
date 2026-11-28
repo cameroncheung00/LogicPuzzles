@@ -1,0 +1,195 @@
+{
+    "title": "Country Rating",
+    "description": "In this logic puzzle, you must determine how many stars (1, 2, 3 or 4) Carmen Sandiego rated each country using only the clues provided.",
+    "instructions": [
+        "'Adjacent' does NOT mean bordering in real life. It means adjacent on this grid.",
+        "'Adjacent' includes diagonally adjacent cells."
+    ],
+    "answerOptions": ["★", "★★", "★★★", "★★★★"],
+    "rows": 6,
+    "columns": 5,
+    "columnLabels": ["Africa", "Asia", "Europe", "North America", "South America"],
+    "cells": [
+        {
+            "label": "Sudan",
+            "answer": "★★★",
+            "clue": "Every 'L' country earned 3 stars.",
+            "revealedInitially": true
+        },
+        {
+            "label": "Russia",
+            "answer": "★★★★",
+            "clue": "I am adjacent to one 1-star country.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Germany",
+            "answer": "★★",
+            "clue": "I am adjacent to one 1-star country.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Panama",
+            "answer": "★★★",
+            "clue": "All 'J' countries have the same rating.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Brazil",
+            "answer": "★",
+            "clue": "I am adjacent to one 3-star country.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Egypt",
+            "answer": "★",
+            "clue": "China is adjacent to four 3-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Japan",
+            "answer": "★★",
+            "clue": "This row has two 1-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Norway",
+            "answer": "★★★",
+            "clue": "There are nine 3-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "United States",
+            "answer": "★",
+            "clue": "North America has 9 stars total.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Uruguay",
+            "answer": "★★★★",
+            "clue": "South America has zero 3-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Libya",
+            "answer": "★★★",
+            "clue": "None of my adjacent countries earned 4 stars.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Saudi Arabia",
+            "answer": "★★",
+            "clue": "Asia has two 4-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "France",
+            "answer": "★★",
+            "clue": "Europe has two 2-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Mexico",
+            "answer": "★",
+            "clue": "North America has four 1-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Peru",
+            "answer": "★★★★",
+            "clue": "Each two-word country has a different rating.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Algeria",
+            "answer": "★★★",
+            "clue": "Each corner has a different rating.",
+            "revealedInitially": false
+        },
+        {
+            "label": "China",
+            "answer": "★★★",
+            "clue": "Each row has at least one of each rating.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Spain",
+            "answer": "★★★★",
+            "clue": "China is adjacent to two 4-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Jamaica",
+            "answer": "★★",
+            "clue": "There are seven 2-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Chile",
+            "answer": "★",
+            "clue": "There are seven 1-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Chad",
+            "answer": "★★★★",
+            "clue": "Africa has three 3-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Laos",
+            "answer": "★★★",
+            "clue": "None of my adjacent countries earned 1 or 2 stars.",
+            "revealedInitially": false
+        },
+        {
+            "label": "United Kingdom",
+            "answer": "★★★",
+            "clue": "If Canada got 2 stars, then Brazil got 1 star.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Cuba",
+            "answer": "★",
+            "clue": "Three adjacent countries got 2 stars.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Colombia",
+            "answer": "★★",
+            "clue": "Three adjacent countries got 1 star.",
+            "revealedInitially": false
+        },
+        {
+            "label": "South Africa",
+            "answer": "★★★★",
+            "clue": "South America has two 4-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "India",
+            "answer": "★★★★",
+            "clue": "There are seven 4-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Italy",
+            "answer": "★★★",
+            "clue": "China is adjacent to 24 total stars.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Canada",
+            "answer": "★",
+            "clue": "I am adjacent to two 3-star countries.",
+            "revealedInitially": false
+        },
+        {
+            "label": "Ecuador",
+            "answer": "★★",
+            "clue": "I am the only 'E' country to have a 2-star rating.",
+            "revealedInitially": false
+        }
+    ],
+    "source": "https://www.sporcle.com/games/MovieGuru/carmen-sandiego-puzzle"
+}

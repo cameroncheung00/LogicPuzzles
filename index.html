@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logic Puzzles</title>
+<style>
+:root{--bg:#f6f5f1;--surface:#fff;--text:#1d1d1b;--muted:#6b6a64;--border:#d8d6cd;--accent:#2f5fd0;--accent-soft:#e3ebfc;--ok:#1f7a45;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--surface:#222220;--text:#efede6;--muted:#a09e95;--border:#3a3935;--accent:#7ea2f5;--accent-soft:#25304d;--ok:#5fd08c;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--surface:#222220;--text:#efede6;--muted:#a09e95;--border:#3a3935;--accent:#7ea2f5;--accent-soft:#25304d;--ok:#5fd08c;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0 0 6px;font-size:1.7rem}
+.muted{color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.list a{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:inherit;text-decoration:none}
+.list a:hover{border-color:var(--accent)}
+.list b{display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{color:var(--accent);text-decoration:none}
+.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums}
+.err{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border:1px solid var(--bad);color:var(--bad);padding:14px 16px;border-radius:10px}
+.grid{display:grid;gap:8px;margin:20px 0}
+.cell{position:relative;min-height:110px;padding:8px 10px 26px;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:10px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.cell.sel{border-color:var(--accent);background:var(--accent-soft)}
+.cell.done{border-color:var(--ok)}
+.cell .ans{font-weight:700;color:var(--ok);min-height:1.5em}
+.cell .clue{font-size:.92rem}
+.cell .lbl{position:absolute;right:10px;bottom:6px;font-size:.8rem;color:var(--muted);font-weight:600}
+.axis{font-size:.8rem;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.panel{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.panel{justify-content:space-between;gap:16px 40px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.panel .opt{border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);padding:8px 18px}
+.panel .opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel .submit{margin-left:auto;background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:700;border-radius:8px;padding:10px 32px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{background:var(--surface);border-radius:14px;padding:24px;max-width:340px;width:100%;text-align:center}
+.modal h2{margin:0 0 10px}
+.overlay.pause{background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+ul.ins{padding-left:22px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+
+let puzzles=[]; // {file,data}
+const app=document.getElementById("app");
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}
+  kids.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c)));return e};
+
+function validate(p){
+  if(!p||typeof p!=="object")return "The file is not a valid puzzle object.";
+  if(!Number.isInteger(p.rows)||!Number.isInteger(p.columns)||p.rows<1||p.columns<1)return "“rows” and “columns” must be positive integers.";
+  if(p.rowLabels==null)p.rowLabels=Array(p.rows).fill("");
+  if(p.columnLabels==null)p.columnLabels=Array(p.columns).fill("");
+  if(!Array.isArray(p.rowLabels)||p.rowLabels.length!==p.rows)return `“rowLabels” has ${Array.isArray(p.rowLabels)?p.rowLabels.length:0} entries but “rows” is ${p.rows}.`;
+  if(!Array.isArray(p.columnLabels)||p.columnLabels.length!==p.columns)return `“columnLabels” has ${Array.isArray(p.columnLabels)?p.columnLabels.length:0} entries but “columns” is ${p.columns}.`;
+  if(!Array.isArray(p.cells)||p.cells.length!==p.rows*p.columns)return `“cells” has ${Array.isArray(p.cells)?p.cells.length:0} entries but rows × columns is ${p.rows*p.columns}.`;
+  if(!Array.isArray(p.answerOptions)||!p.answerOptions.length)return "“answerOptions” must be a non-empty list.";
+  const opts=p.answerOptions.map(String);
+  if(new Set(opts).size!==opts.length)return "“answerOptions” must not contain duplicates.";
+  const seen=new Set();
+  for(const [i,c] of p.cells.entries()){
+    if(!c||typeof c!=="object")return `Cell ${i+1} is not a valid object.`;
+    if(typeof c.label!=="string"||c.label.trim()==="")return `Cell ${i+1} must have a non-empty “label”.`;
+    if(seen.has(c.label))return `The label “${c.label}” is used by more than one cell.`;
+    seen.add(c.label);
+    if(!opts.includes(String(c.answer)))return `Cell “${c.label}” has an answer (“${c.answer}”) that isn’t in “answerOptions”.`;
+  }
+  return null;
+}
+
+async function loadPuzzles(){
+  try{
+    if(location.protocol==="file:")throw 0;const r=await fetch("puzzles/index.json");if(!r.ok)throw 0;
+    const files=await r.json();const out=[];
+    for(const f of files){try{const x=await fetch("puzzles/"+f);out.push({file:f,data:await x.json()})}catch(e){out.push({file:f,data:null})}}
+    if(out.length){puzzles=out;return}
+  }catch(e){}
+}
+
+// ---- List page ----
+function showList(){
+  stopTimer();app.replaceChildren();
+  const onFiles=async ev=>{
+    for(const f of [...ev.target.files].filter(f=>f.name.toLowerCase().endsWith(".json")).sort((a,b)=>a.name.localeCompare(b.name))){try{puzzles.push({file:f.name,data:JSON.parse(await f.text())})}catch(e){puzzles.push({file:f.name,data:null})}}
+    showList()};
+  const input=h("input",{type:"file",accept:".json,application/json",multiple:"",style:"display:none",onchange:onFiles});
+  const dirInput=h("input",{type:"file",webkitdirectory:"",style:"display:none",onchange:ev=>{puzzles=[];return onFiles(ev)}});
+  app.append(h("h1",{},"Puzzles"),
+    h("div",{class:"muted"},"Choose a puzzle to play."),
+    h("ul",{class:"list"},puzzles.map((p,i)=>h("li",{},h("a",{href:"#puzzle-"+i},
+      h("b",{},p.data&&p.data.title?p.data.title:p.file),h("span",{class:"muted"},p.file))))),
+    h("div",{class:"tools"},h("button",{class:"primary",onclick:()=>dirInput.click()},"Open puzzles folder…"),input,dirInput));
+}
+
+// ---- Game page ----
+let G=null,timer=null;
+function stopTimer(){clearInterval(timer);timer=null}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+function showGame(i){
+  stopTimer();app.replaceChildren();
+  const entry=puzzles[i];
+  const back=h("a",{class:"back",href:"#"},"← All puzzles");
+  if(!entry){app.append(back,h("div",{class:"err"},"Puzzle not found."));return}
+  const p=entry.data;
+  const bad=p?validate(p):"The file could not be read as JSON.";
+  if(bad){app.append(back,h("h1",{},p&&p.title?p.title:entry.file),h("div",{class:"err"},"Error: "+bad));return}
+
+  G={p,revealed:p.cells.map(c=>!!c.revealedInitially),sel:null,ans:null,errors:0,start:Date.now(),elapsed:0,won:false,paused:false,pausedAt:0,pausedTotal:0};
+  const timeEl=h("span",{},"0:00"),errEl=h("span",{},"Errors: 0");
+  const hasRL=p.rowLabels.some(s=>s!==""),hasCL=p.columnLabels.some(s=>s!=="");
+  const pauseBtn=h("button",{onclick:pause},"Pause");
+  function calcElapsed(){return Math.floor((Date.now()-G.start-G.pausedTotal-(G.paused?Date.now()-G.pausedAt:0))/1000)}
+  function pause(){if(G.won||G.paused)return;G.paused=true;G.pausedAt=Date.now();pauseBtn.disabled=true;modal("Game Paused",[],"Resume",resume,"pause")}
+  function resume(){G.pausedTotal+=Date.now()-G.pausedAt;G.paused=false;pauseBtn.disabled=false}
+  const grid=h("div",{class:"grid",style:`grid-template-columns:${hasRL?"auto ":""}repeat(${p.columns},minmax(0,1fr))`});
+  const panelBox=h("div");
+  app.append(h("div",{class:"bar"},back,h("div",{class:"stats"},errEl,h("span",{},"Time: ",timeEl),pauseBtn)),
+    h("h1",{},p.title||entry.file),
+    p.description?h("p",{},p.description):"",
+    Array.isArray(p.instructions)&&p.instructions.length?h("ul",{class:"ins"},p.instructions.map(t=>h("li",{},t))):"",
+    grid,panelBox,
+    p.source?h("p",{class:"muted"},"Source: ",/^https?:\/\//i.test(p.source)?h("a",{href:p.source,target:"_blank",rel:"noopener noreferrer",style:"color:var(--accent);overflow-wrap:anywhere"},p.source):p.source):"");
+  timer=setInterval(()=>{if(!G.won&&!G.paused){G.elapsed=calcElapsed();timeEl.textContent=fmt(G.elapsed)}},500);
+
+  function drawGrid(){
+    grid.replaceChildren();
+    if(hasCL){if(hasRL)grid.append(h("div",{class:"axis"}));p.columnLabels.forEach(l=>grid.append(h("div",{class:"axis"},l)))}
+    p.cells.forEach((c,k)=>{
+      const open=G.revealed[k];
+      if(hasRL&&k%p.columns===0)grid.append(h("div",{class:"axis"},p.rowLabels[k/p.columns]));
+      grid.append(h("button",{class:"cell"+(G.sel===k?" sel":"")+(open?" done":""),title:p.rowLabels[Math.floor(k/p.columns)]+" / "+p.columnLabels[k%p.columns],
+        onclick:()=>{if(G.won||open)return;G.sel=G.sel===k?null:k;G.ans=null;drawGrid();drawPanel()}},
+        h("div",{class:"ans"},open?c.answer:""),h("div",{class:"clue"},open?c.clue:""),h("div",{class:"lbl"},c.label)));
+    });
+  }
+  function drawPanel(){
+    panelBox.replaceChildren();
+    if(G.sel===null)return;
+    panelBox.append(h("div",{class:"panel"},
+      h("div",{class:"opts"},p.answerOptions.map(o=>h("button",{class:"opt"+(G.ans===o?" sel":""),onclick:()=>{G.ans=o;drawPanel()}},o))),
+      h("button",{class:"primary submit",disabled:G.ans===null?"":null,onclick:submit},"Submit")));
+    if(G.ans===null)panelBox.querySelector(".primary").setAttribute("disabled","");else panelBox.querySelector(".primary").removeAttribute("disabled");
+  }
+  function modal(title,lines,btn,fn,cls){
+    const o=h("div",{class:"overlay"+(cls?" "+cls:"")},h("div",{class:"modal"},h("h2",{},title),lines.map(l=>h("p",{},l)),
+      h("button",{class:"primary",onclick:()=>{o.remove();fn&&fn()}},btn)));
+    document.body.append(o);
+  }
+  function submit(){
+    if(G.sel===null||G.ans===null)return;
+    const c=p.cells[G.sel];
+    if(String(c.answer)===String(G.ans)){
+      G.revealed[G.sel]=true;G.sel=null;G.ans=null;drawGrid();drawPanel();
+      if(G.revealed.every(Boolean)){
+        G.won=true;pauseBtn.disabled=true;G.elapsed=calcElapsed();timeEl.textContent=fmt(G.elapsed);stopTimer();
+        modal("Success",[`Errors: ${G.errors}`,`Time: ${fmt(G.elapsed)}`],"Back to puzzles",()=>{location.hash=""});
+      }
+    }else{
+      G.errors++;errEl.textContent="Errors: "+G.errors;
+      modal("Wrong Answer!",[],"Continue");
+    }
+  }
+  drawGrid();
+}
+
+function route(){
+  const m=location.hash.match(/^#puzzle-(\d+)$/);
+  m?showGame(+m[1]):showList();
+}
+window.addEventListener("hashchange",route);
+loadPuzzles().then(route);
+</script>
+</body>
+</html>

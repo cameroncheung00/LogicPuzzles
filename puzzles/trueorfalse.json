@@ -1,0 +1,165 @@
+{
+    "title": "True or False",
+    "description": "Can you name the boxes that contain true clues and those that contain false ones?",
+    "instructions": [
+        "Each cell is either true or false.", 
+        "Clues in true cells are true, but clues in false cells are false.",
+        "'Adjacent' includes diagonally adjacent cells."
+    ],
+    "answerOptions": ["TRUE", "FALSE"],
+    "rows": 5,
+    "columns": 5,
+    "cells": [
+        {
+            "label": "A1",
+            "answer": "TRUE",
+            "clue": "A3 and D4 are true.",
+            "revealedInitially": true
+        },
+        {
+            "label": "A2",
+            "answer": "TRUE",
+            "clue": "If you've made it this far without guessing, you're probably going to complete the puzzle.",
+            "revealedInitially": false
+        },
+        {
+            "label": "A3",
+            "answer": "TRUE",
+            "clue": "Any false boxes in a corner are not adjacent to any other false boxes.",
+            "revealedInitially": false
+        },
+        {
+            "label": "A4",
+            "answer": "FALSE",
+            "clue": "This puzzle is impossible.",
+            "revealedInitially": false
+        },
+        {
+            "label": "A5",
+            "answer": "TRUE",
+            "clue": "All even numbers in the B row are false.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B1",
+            "answer": "FALSE",
+            "clue": "This column has more true boxes than the fourth column.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B2",
+            "answer": "FALSE",
+            "clue": "This box is the opposite of B1.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B3",
+            "answer": "TRUE",
+            "clue": "This box is adjacent to 3 false boxes.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B4",
+            "answer": "FALSE",
+            "clue": "Both E1 and E4 are true.",
+            "revealedInitially": false
+        },
+        {
+            "label": "B5",
+            "answer": "FALSE",
+            "clue": "C1 is false.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C1",
+            "answer": "TRUE",
+            "clue": "This box is adjacent to 3 true boxes.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C2",
+            "answer": "TRUE",
+            "clue": "There are at least 2 false boxes in the fifth row.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C3",
+            "answer": "TRUE",
+            "clue": "This is the center box.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C4",
+            "answer": "TRUE",
+            "clue": "There are 16 true boxes total.",
+            "revealedInitially": false
+        },
+        {
+            "label": "C5",
+            "answer": "FALSE",
+            "clue": "E5 is the same as A2.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D1",
+            "answer": "TRUE",
+            "clue": "There is no row where all the boxes are the same.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D2",
+            "answer": "TRUE",
+            "clue": "This box is true.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D3",
+            "answer": "FALSE",
+            "clue": "This is the center box.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D4",
+            "answer": "TRUE",
+            "clue": "B5 is the opposite of this box.",
+            "revealedInitially": false
+        },
+        {
+            "label": "D5",
+            "answer": "TRUE",
+            "clue": "This box is not the opposite of not false.",
+            "revealedInitially": false
+        },
+        {
+            "label": "E1",
+            "answer": "FALSE",
+            "clue": "No column has 3 false boxes.",
+            "revealedInitially": false
+        },
+        {
+            "label": "E2",
+            "answer": "TRUE",
+            "clue": "This box is adjacent to the same number of false boxes as C5.",
+            "revealedInitially": false
+        },
+        {
+            "label": "E3",
+            "answer": "TRUE",
+            "clue": "9-3=6",
+            "revealedInitially": false
+        },
+        {
+            "label": "E4",
+            "answer": "TRUE",
+            "clue": "2+2=4",
+            "revealedInitially": false
+        },
+        {
+            "label": "E5",
+            "answer": "FALSE",
+            "clue": "If you complete this quiz fast enough, you will win $1000.",
+            "revealedInitially": false
+        }
+    ],
+    "source": "https://www.sporcle.com/games/Government_Agent/true-or-false-logic-quiz"
+}

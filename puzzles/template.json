@@ -1,0 +1,19 @@
+{
+    "title": "",
+    "description": "",
+    "instructions": ["", ""],
+    "answerOptions": ["1", "2"],
+    "rows": 1,
+    "rowLabels": [""],
+    "columns": 1,
+    "columnLabels": [""],
+    "cells": [
+        {
+            "label": "",
+            "answer": "",
+            "clue": "",
+            "revealedInitially": false
+        }
+    ],
+    "source": ""
+}
