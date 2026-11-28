@@ -1,0 +1,161 @@
+{
+    "title": "Word Search",
+    "description": "Can you fill in the letters of the alphabet by using logic and finding words along the way?",
+    "instructions": ["25 of the 26 English letters occur once in the puzzle.", "Some clues refer to words within the puzzle (always all caps and in quotations).", "These words are formed from the letters in individual cells and may be forward, backwards, up-and-down, or diagonal, like in a word search.", "'Adjacent' includes diagonally adjacent cells."],
+    "answerOptions": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"],
+    "rows": 5,
+    "columns": 5,
+    "cells": [
+        {
+            "label": "1",
+            "answer": "T",
+            "clue": "'FALSE' is in the row below. 'SHOW' is in this puzzle.",
+            "revealedInitially": "true"
+        },
+        {
+            "label": "2",
+            "answer": "N",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "3",
+            "answer": "I",
+            "clue": "'TACO' and 'MY' are in this puzzle.",
+            "revealedInitially": false
+        },
+        {
+            "label": "4",
+            "answer": "B",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "5",
+            "answer": "X",
+            "clue": "There is no 0 in the number of Z's cell.",
+            "revealedInitially": false
+        },
+        {
+            "label": "6",
+            "answer": "F",
+            "clue": "'DUG' is in this column. V is not in this puzzle.",
+            "revealedInitially": false
+        },
+        {
+            "label": "7",
+            "answer": "A",
+            "clue": "The top row contains 'BIN'.",
+            "revealedInitially": false
+        },
+        {
+            "label": "8",
+            "answer": "L",
+            "clue": "No letter is adjacent to its previous or next.",
+            "revealedInitially": false
+        },
+        {
+            "label": "9",
+            "answer": "S",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "10",
+            "answer": "E",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "11",
+            "answer": "D",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "12",
+            "answer": "R",
+            "clue": "Nothing in this row is after me alphabetically.",
+            "revealedInitially": false
+        },
+        {
+            "label": "13",
+            "answer": "C",
+            "clue": "'UP' and 'RAN' are in this puzzle.",
+            "revealedInitially": false
+        },
+        {
+            "label": "14",
+            "answer": "H",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "15",
+            "answer": "Q",
+            "clue": "P is adjacent to K.",
+            "revealedInitially": false
+        },
+        {
+            "label": "16",
+            "answer": "U",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "17",
+            "answer": "P",
+            "clue": "One of the rows is in alphabetical order.",
+            "revealedInitially": false
+        },
+        {
+            "label": "18",
+            "answer": "Y",
+            "clue": "P is adjacent to cell 22.",
+            "revealedInitially": false
+        },
+        {
+            "label": "19",
+            "answer": "O",
+            "clue": "Cells 5 and 15 are X and Q, not necessarily in that order.",
+            "revealedInitially": false
+        },
+        {
+            "label": "20",
+            "answer": "J",
+            "clue": "Y is not adjacent to U.",
+            "revealedInitially": false
+        },
+        {
+            "label": "21",
+            "answer": "G",
+            "clue": "C is adjacent to Y.",
+            "revealedInitially": false
+        },
+        {
+            "label": "22",
+            "answer": "K",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "23",
+            "answer": "M",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "24",
+            "answer": "W",
+            "clue": "",
+            "revealedInitially": false
+        },
+        {
+            "label": "25",
+            "answer": "Z",
+            "clue": "",
+            "revealedInitially": false
+        }
+    ],
+    "source": "https://www.sporcle.com/games/Henry820/word-search-logic-puzzle"
+}
